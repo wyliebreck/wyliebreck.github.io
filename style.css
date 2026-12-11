@@ -2,8 +2,6 @@ body {
   font-family: Helvetica, Arial;
   font-size: 18px;
   font-weight: 300;
-}
-p {
-  margin-top: 45vh;
-  text-align: center;
+  margin: 0 auto;
+  max-width: 40em;
 }
