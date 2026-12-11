@@ -12,6 +12,17 @@ $$ \neg \exists x (x \in A \land x \notin B) $$
 
 We write $A \subseteq B$
 
+# Median as minimizer
+
+- We can think of looking for the **point of best fit** of some numerical values
+- If we use least absolute deviation as the measure, we get the median (a median)
+- The median of some numbers $x_1, ..., x_n$ is the value that minimises the sum of the absolute deviations
+
+$$ \begin{align*}
+s &= \sum_{i=1}^n |x_i - x| \\
+  &= \sum_{x_i<x} (x - x_i) + \sum_{x_i>=x} (x_i - x)
+\end{align*} $$
+  
 <script>(()=>{
   App.plot({
   	title: {text: "Population of Australia's Capital Cities on 30 June 2020"},
