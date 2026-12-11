@@ -24,11 +24,13 @@ App.showPost = async function(name) {
 	let html = converter.makeHtml(md);
     target.innerHTML = html;
 	// Render mathematics
+	/*
 	renderMathInElement(target, {
 		delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
 		throwOnError: false,
 		output: "html",
 	});
+	*/
 	// Get any scripts to execute
 	target.querySelectorAll("script").forEach(function(oldScript) {
 		let newScript = document.createElement("script");
