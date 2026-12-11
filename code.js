@@ -9,9 +9,19 @@ App.showPost = async function(name) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     let md = await response.text();
-    let converter = new showdown.Converter();
-	let html = converter.makeHtml(md);
+	// Set the target
 	let target = document.body;
+	// Convert the markdown
+	const converter = new showdown.Converter({
+		extensions: [
+			showdownKatex({
+				delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
+				throwOnError: false,
+				output: "html",
+			}),
+		],
+	});
+	let html = converter.makeHtml(md);
     target.innerHTML = html;
 	// Render mathematics
 	renderMathInElement(target, {
