@@ -25,6 +25,7 @@ s &= \sum_{i=1}^n |x_i - x| \\
 
 <script>(()=>{
   App.plot({
+    chart: {height: 400},
   	title: {text: "Population of Australia's Capital Cities on 30 June 2020"},
   	xAxis: {title: {text: "Capital city"}, type: "category",},
   	yAxis: {min: 0, title: {text: "Population"}, tickInterval: 1000000},
