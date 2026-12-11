@@ -14,9 +14,11 @@ App.showPost = async function(name) {
 	let target = document.body;
     target.innerHTML = html;
 	// Render mathematics
-	App.renderMath();
-	// Set links to open in new window
-	target.querySelectorAll("a[href^='http']").forEach(x => x.setAttribute("target", "_blank"));
+	renderMathInElement(target, {
+		delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
+		throwOnError: false,
+		output: "html",
+	});
 	// Get any scripts to execute
 	target.querySelectorAll("script").forEach(function(oldScript) {
 		let newScript = document.createElement("script");
@@ -24,20 +26,12 @@ App.showPost = async function(name) {
 		target.removeChild(oldScript);
 		target.appendChild(newScript);
 	});
+	// Set links to open in new window
+	target.querySelectorAll("a[href^='http']").forEach(x => x.setAttribute("target", "_blank"));
   } catch (error) {
     document.body.textContent = "Failed to load post.";
     console.error(error);
   }
-};
-App.renderMath = function() {
-	renderMathInElement(document.body, {
-		delimiters: [
-			{left: "$$", right: "$$", display: true},
-			{left: "$", right: "$", display: false},
-		],
-		throwOnError: false,
-		output: "html",
-	});
 };
 App.plot = function(options) {
   Highcharts.setOptions({
