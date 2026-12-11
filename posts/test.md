@@ -22,7 +22,7 @@ $$ \begin{align*}
 s &= \sum_{i=1}^n |x_i - x| \\
   &= \sum_{x_i<x} (x - x_i) + \sum_{x_i>=x} (x_i - x)
 \end{align*} $$
-  
+
 <script>(()=>{
   App.plot({
   	title: {text: "Population of Australia's Capital Cities on 30 June 2020"},
