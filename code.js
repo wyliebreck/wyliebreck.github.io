@@ -11,8 +11,19 @@ App.showPost = async function(name) {
     let md = await response.text();
     let converter = new showdown.Converter();
 	let html = converter.makeHtml(md);
-    document.body.innerHTML = html;
+	let target = document.body;
+    target.innerHTML = html;
+	// Render mathematics
 	App.renderMath();
+	// Set links to open in new window
+	target.querySelectorAll("a[href^='http']").forEach(x => x.setAttribute("target", "_blank"));
+	// Get any scripts to execute
+	target.querySelectorAll("script").forEach(function(oldScript) {
+		let newScript = document.createElement("script");
+		newScript.innerHTML = oldScript.innerHTML;
+		target.removeChild(oldScript);
+		target.appendChild(newScript);
+	});
   } catch (error) {
     document.body.textContent = "Failed to load post.";
     console.error(error);
