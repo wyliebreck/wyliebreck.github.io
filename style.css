@@ -1,10 +1,100 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap");
-@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
-body {
-  font-family: Helvetica, Arial;
-  font-size: 18px;
-  font-weight: 300;
-  margin: 0 auto;
-  max-width: 40em;
+:root {
+  --header-height: 50px;
+}
+@media all {
+  a {
+    color: blue;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  body {
+    font-family: sans-serif, Helvetica, Arial;
+    font-size: 18px;
+    font-weight: 300;
+  }
+  code {
+    background-color: #f9f2f4;
+    border-radius: 4px;
+    color: #c7254e;
+    font-size: 1em;
+    padding: 2px 4px;
+  }
+  div.highcharts-container {
+    border: thin lightgray solid;
+    border-radius: 1em;
+    box-sizing: border-box;
+  }
+  h1 {
+    text-align: center;
+  }
+  li {
+    text-align: justify;
+  }
+  p {
+    text-align: justify;
+  }
+  pre {
+    overflow-x: scroll;
+    width: 100%;
+  }
+  pre code {
+    background-color: whitesmoke;
+    box-sizing: border-box;
+    color: black;
+    display: inline-block;
+    min-width: 100%;
+    padding: 0.75em;
+  }
+  span.katex {
+    font-size: 1.1em;
+  }
+  #content > :first-child {
+    margin-top: 0;
+  }
+}
+@media screen {
+  header {
+    background-color: rgb(50,50,50);
+    color: white;
+    font-size: calc(0.6 * var(--header-height));
+    height: var(--header-height);
+    left: 0;
+    line-height: var(--header-height);
+    padding: 0 0.5em;
+    position: fixed;
+    right: 0;
+    top: 0;
+    vertical-align: middle;
+  }
+  header a {
+    color: white;
+  }
+  main {
+    bottom: 0;
+    box-sizing: border-box;
+    left: 0;
+    line-height: 1.25em;
+    overflow: auto;
+    padding: 2em;
+    position: fixed;
+    right: 0;
+    text-align: center;
+    top: var(--header-height);
+  }
+  #content {
+    display: inline-block;
+    margin: 0 auto;
+    max-width: 40em;
+    text-align: left;
+  }
+}
+@media print {
+  body {
+    font-size: 12pt;
+  }
+  header {
+    display: none;
+  }
 }

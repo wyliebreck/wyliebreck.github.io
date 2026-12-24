@@ -1,46 +1,37 @@
 const App = {};
 window.addEventListener("load", function() {
-  App.showPost("test");
+  marked.use(markedKatex({
+    nonStandard: true,
+    throwOnError: false,
+  }));
+  App.show();
 });
-App.showPost = async function(name) {
+App.show = async function() {
+  let url = new URL(window.location.href);
+  let name = url.searchParams.get("p") || "home";
   try {
-    let response = await fetch(`posts/${name}.md`);
+    let response = await fetch(`pages/${name}.md`);
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     let md = await response.text();
-	// Set the target
-	let target = document.body;
-	// Convert the markdown
-	const converter = new showdown.Converter({
-		extensions: [
-			showdownKatex({
-				delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
-				throwOnError: false,
-				output: "html",
-			}),
-		],
-	});
-	let html = converter.makeHtml(md);
+    // Set the target
+    let target = document.getElementById("content");
+    // Convert the markdown
+    let html = marked.parse(md);
     target.innerHTML = html;
-	// Render mathematics
-	/*
-	renderMathInElement(target, {
-		delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
-		throwOnError: false,
-		output: "html",
-	});
-	*/
-	// Get any scripts to execute
-	target.querySelectorAll("script").forEach(function(oldScript) {
-		let newScript = document.createElement("script");
-		newScript.innerHTML = oldScript.innerHTML;
-		target.removeChild(oldScript);
-		target.appendChild(newScript);
-	});
-	// Set links to open in new window
-	target.querySelectorAll("a[href^='http']").forEach(x => x.setAttribute("target", "_blank"));
-  } catch (error) {
+    // Get any scripts to execute
+    target.querySelectorAll("script").forEach(function(oldScript) {
+      let newScript = document.createElement("script");
+      newScript.innerHTML = oldScript.innerHTML;
+      oldScript.replaceWith(newScript);
+      //target.removeChild(oldScript);
+      //target.appendChild(newScript);
+    });
+    // Set links to open in new window
+    target.querySelectorAll("a[href^='http']").forEach(x => x.setAttribute("target", "_blank"));
+  }
+  catch (error) {
     document.body.textContent = "Failed to load post.";
     console.error(error);
   }
@@ -106,13 +97,11 @@ App.plot = function(options) {
     },
 	});
 	let div = document.createElement("div")
-  	document.currentScript.replaceWith(div);
-  	Highcharts.chart(div, options);
+  document.currentScript.replaceWith(div);
+  Highcharts.chart(div, options);
 };
 App.print = function(html) {
 	let div = document.createElement("div");
 	document.currentScript.replaceWith(div);
 	div.outerHTML = html;
 };
-
-
