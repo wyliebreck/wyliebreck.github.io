@@ -1,4 +1,4 @@
-**Hi, my name is Wylie, and here are some of my thoughts.**
+## Hi, I'm Wylie, and here are some of my thoughts.
 
 I write these mostly to help me think,
 but I'd love it if also you happen to find them interesting or helpful.
