@@ -1,7 +1,7 @@
 ## Hi, I'm Wylie, and here are some of my thoughts.
 
 I write these mostly to help me think,
-but I'd love it if also you happen to find them interesting or helpful.
+but I hope you might also find some of it interesting or helpful.
 
 If you'd like to share a post, you can copy and send the URL at the top of the page.
 
