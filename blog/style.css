@@ -1,0 +1,58 @@
+@media all {
+  a {
+    color: blue;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  body {
+    font-family: sans-serif;
+    font-size: 14pt;
+    font-weight: 300;
+    margin: 0 auto;
+    max-width: 40em;
+    text-align: left;
+  }
+  code {
+    background-color: #f9f2f4;
+    border-radius: 4px;
+    color: #c7254e;
+    font-size: 1em;
+    padding: 2px 4px;
+  }
+  div.highcharts-container {
+    border: thin lightgray solid;
+    border-radius: 1em;
+    box-sizing: border-box;
+  }
+  h1 {
+    text-align: center;
+  }
+  li {
+    text-align: justify;
+  }
+  p {
+    text-align: justify;
+  }
+  pre {
+    overflow-x: scroll;
+    width: 100%;
+  }
+  pre code {
+    background-color: whitesmoke;
+    box-sizing: border-box;
+    color: black;
+    display: inline-block;
+    min-width: 100%;
+    padding: 0.75em;
+  }
+  span.katex {
+    font-size: 1.1em;
+  }
+}
+@media screen {
+}
+@media print {
+  body {
+    font-size: 12pt;
+  }
+}

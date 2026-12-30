@@ -8,7 +8,7 @@ window.addEventListener("load", function() {
 });
 App.show = async function() {
   let url = new URL(window.location.href);
-  let name = url.searchParams.get("p") || "home";
+  let name = url.searchParams.get("p") || "default";
   try {
     let response = await fetch(`pages/${name}.md`);
     if (!response.ok) {
@@ -16,7 +16,7 @@ App.show = async function() {
     }
     let md = await response.text();
     // Set the target
-    let target = document.getElementById("content");
+    let target = document.body;
     // Convert the markdown
     let html = marked.parse(md);
     target.innerHTML = html;
