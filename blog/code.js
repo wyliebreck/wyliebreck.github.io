@@ -8,7 +8,7 @@ window.addEventListener("load", function() {
 });
 App.show = async function() {
   let url = new URL(window.location.href);
-  let name = url.searchParams.get("p") || "default";
+  let name = url.search.slice(1) || "default";
   try {
     let response = await fetch(`pages/${name}.md`);
     if (!response.ok) {
